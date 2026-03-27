@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Reproductor Multimedia</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #1db954, #191414);
+            color: white;
+            padding: 20px 0;
+        }
+        .player-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 380px;
+            transition: all 0.5s ease;
+        }
+        h2 { margin-bottom: 1.5rem; font-weight: 300; margin-top: 0; }
+        
+        /* Estilo Audio */
+        audio {
+            width: 100%;
+            filter: invert(100%) hue-rotate(180deg) brightness(1.5);
+            margin-bottom: 1rem;
+        }
+
+        /* Botón Mostrar Video */
+        .btn-video {
+            background: #1db954;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .btn-video:hover {
+            background: #1ed760;
+            transform: scale(1.05);
+        }
+
+        /* Sección de Video (Oculta por defecto) */
+        #video-section {
+            display: none;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 1.5rem;
+        }
+        video {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        /* Lista de reproducción */
+        .playlist {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0 0 0;
+            text-align: left;
+        }
+        .playlist-item {
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.05);
+            margin-bottom: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .playlist-item:hover {
+            background: rgba(29, 185, 84, 0.4);
+        }
+        .active-vid {
+            border-left: 4px solid #1db954;
+            background: rgba(29, 185, 84, 0.2);
+        }
+
+        .info {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="player-card">
+        <h2>Pregon Pascual</h2>
+        
+        <audio controls>
+            <source src="src/audio/audio.mp3" type="audio/mpeg">
+            Tu navegador no soporta el elemento de audio.
+        </audio>
+
+        <button class="btn-video" onclick="toggleVideo()">Reproducir Video</button>
+
+        <div id="video-section">
+            <video id="mainVideo" controls>
+                <source id="videoSource" src="URL_VIDEO_1" type="video/mp4">
+            </video>
+            
+            <ul class="playlist">
+                <li class="playlist-item active-vid" onclick="changeVideo('URL_VIDEO_1', this)">📽️ Video 01 - Principal</li>
+                <li class="playlist-item" onclick="changeVideo('URL_VIDEO_2', this)">📽️ Video 02 - Secundario</li>
+            </ul>
+        </div>
+
+        <div class="info">
+            Sistema Multimedia Personal
+        </div>
+    </div>
+
+    <script>
+        function toggleVideo() {
+            const videoSec = document.getElementById('video-section');
+            const card = document.querySelector('.player-card');
+            
+            if (videoSec.style.display === 'block') {
+                videoSec.style.display = 'none';
+                card.style.width = '350px';
+            } else {
+                videoSec.style.display = 'block';
+                card.style.width = '450px'; // Se ensancha un poco para el video
+            }
+        }
+
+        function changeVideo(url, element) {
+            const video = document.getElementById('mainVideo');
+            const source = document.getElementById('videoSource');
+            
+            source.src = url;
+            video.load();
+            video.play();
+
+            // Cambiar estado visual en la lista
+            document.querySelectorAll('.playlist-item').forEach(item => {
+                item.classList.remove('active-vid');
+            });
+            element.classList.add('active-vid');
+        }
+    </script>
+
+</body>
+</html>
